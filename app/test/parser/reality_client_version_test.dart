@@ -4,6 +4,7 @@ import 'package:lxbox/models/singbox_entry.dart';
 import 'package:lxbox/models/template_vars.dart';
 import 'package:lxbox/services/builder/core_chain_capability.dart';
 import 'package:lxbox/services/builder/registry_gate.dart';
+import 'package:lxbox/services/contract/registry_warning.dart';
 import 'package:lxbox/services/parser/singbox_config.dart';
 
 import '../contract_paths.dart';
@@ -64,8 +65,10 @@ void main() {
       coreBuildTags: tagsWithoutRcv,
     );
     expect(gate.dropped, hasLength(1));
-    final codes =
-        gate.warningsByEmittedTag['sota-rcv']?.map((w) => w.code).toList();
+    final codes = gate.warningsByEmittedTag['sota-rcv']
+        ?.whereType<RegistryWarning>()
+        .map((w) => w.code)
+        .toList();
     expect(codes, contains('reality_client_version_core_unsupported'));
   });
 
