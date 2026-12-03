@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lxbox/models/node_spec.dart';
+import 'package:lxbox/models/node_warning.dart';
 import 'package:lxbox/models/singbox_entry.dart';
 import 'package:lxbox/models/template_vars.dart';
 import 'package:lxbox/services/builder/core_chain_capability.dart';
 import 'package:lxbox/services/builder/registry_gate.dart';
-import 'package:lxbox/services/contract/registry_warning.dart';
 import 'package:lxbox/services/parser/singbox_config.dart';
 
 import '../contract_paths.dart';
