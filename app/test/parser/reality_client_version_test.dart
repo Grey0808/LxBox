@@ -50,7 +50,7 @@ void main() {
       coreBuildTags: kCoreBuildTags,
     );
     expect(gate.dropped, isEmpty);
-    expect(gate.entries, hasLength(1));
+    expect(gate.warnings, isEmpty);
   });
 
   test('missing build tag drops node with reality_client_version_core_unsupported',
@@ -64,8 +64,8 @@ void main() {
       coreBuildTags: tagsWithoutRcv,
     );
     expect(gate.dropped, hasLength(1));
-    expect(gate.entries, isEmpty);
-    final codes = gate.warningsByTag['sota-rcv']?.map((w) => w.code).toList();
+    final codes =
+        gate.warningsByEmittedTag['sota-rcv']?.map((w) => w.code).toList();
     expect(codes, contains('reality_client_version_core_unsupported'));
   });
 
