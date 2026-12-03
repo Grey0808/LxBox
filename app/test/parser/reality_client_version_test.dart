@@ -74,14 +74,19 @@ void main() {
 
   test('invalid client_version drops node', () {
     for (final bad in ['00.0.1', '256.0.1', 'abc']) {
-      final parsed = parseSingboxConfigs([
-        {
-          'outbounds': [
-            _vlessEntry({'client_version': bad}),
-          ],
-        },
-      ]);
-      expect(parsed, isEmpty, reason: 'bad=$bad should drop_node');
+      final entry = Outbound(_vlessEntry({'client_version': bad}));
+      final gate = applyRegistryGate(
+        [entry],
+        coreVersion: '1.14.7-lx.45-rcv.1',
+        coreBuildTags: kCoreBuildTags,
+      );
+      expect(gate.dropped, hasLength(1), reason: 'bad=$bad should drop_node');
+      final codes = gate.warningsByEmittedTag['sota-rcv']
+          ?.whereType<RegistryWarning>()
+          .map((w) => w.code)
+          .toList();
+      expect(codes, contains('reality_client_version_invalid'),
+          reason: 'bad=$bad');
     }
   });
 

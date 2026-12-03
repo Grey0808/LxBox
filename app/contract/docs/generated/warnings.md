@@ -87,6 +87,8 @@ The `contract/registry/warnings.json` dictionary is shared with LxBox: both apps
 - [`reality_fp_random_pinned`](#reality_fp_random_pinned) · `info` — REALITY: fingerprint random pinned to chrome
 - [`reality_key_share_invalid`](#reality_key_share_invalid) · `info` — REALITY: key_share removed
 - [`reality_pbk_invalid`](#reality_pbk_invalid) · `warning` — REALITY disabled: invalid public key
+- [`reality_client_version_core_unsupported`](#reality_client_version_core_unsupported) · `error` — REALITY client version unavailable
+- [`reality_client_version_invalid`](#reality_client_version_invalid) · `error` — Invalid REALITY client version
 - [`reality_short_id_invalid`](#reality_short_id_invalid) · `info` — REALITY: short_id cleaned up
 - [`reality_utls_enabled`](#reality_utls_enabled) · `info` — REALITY: uTLS switched on
 - [`replace_group_empty`](#replace_group_empty) · `warning` — Swap group {tag} is not built
@@ -1601,6 +1603,30 @@ The `contract/registry/warnings.json` dictionary is shared with LxBox: both apps
 
 - [`tls`](protocols/_tls.md)
   - [`reality.public_key`](protocols/_tls.md#body-reality-public-key) — the value does not fit the field → removed
+
+<a id="reality_client_version_core_unsupported"></a>
+### reality_client_version_core_unsupported
+
+**severity:** `error` · **params:** `path`, `reason`
+
+**REALITY client version unavailable**
+
+- **What happened:** The node was skipped because the selected core cannot apply {path}.
+- **Why it happens:** The node requires a core built with with_lx_reality_client_version.
+- **What you can do:**
+  - Select a core that supports the field.
+
+<a id="reality_client_version_invalid"></a>
+### reality_client_version_invalid
+
+**severity:** `error` · **params:** `path`, `value`
+
+**Invalid REALITY client version**
+
+- **What happened:** The node was skipped because {value} is invalid at {path}.
+- **Why it happens:** The core expects three decimal octets separated by dots.
+- **What you can do:**
+  - Use a version such as 0.0.1.
 
 <a id="reality_short_id_invalid"></a>
 ### reality_short_id_invalid

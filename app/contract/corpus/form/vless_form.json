@@ -82,7 +82,7 @@
         "visible": [
           "server", "server_port", "uuid", "flow", "encryption", "packet_encoding", "tls", "tls.enabled",
           "tls.server_name", "tls.insecure", "tls.alpn", "tls.utls.fingerprint", "tls.reality.enabled",
-          "tls.reality.public_key", "tls.reality.short_id", "transport", "transport.type",
+          "tls.reality.public_key", "tls.reality.short_id", "tls.reality.client_version", "transport", "transport.type",
           "transport.service_name"
         ],
         "required": ["server", "server_port", "uuid", "tls.reality.public_key"],

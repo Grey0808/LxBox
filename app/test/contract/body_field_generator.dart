@@ -45,6 +45,7 @@ import 'package:lxbox/services/contract/registry.dart';
 const _kPatternSamples = <String, String>{
   'encryption': 'mlkem768x25519plus.native.0rtt.'
       'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+  'tls.reality.client_version': '0.0.1',
 };
 
 final class UnsupportedExpression implements Exception {
