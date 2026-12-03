@@ -1612,11 +1612,15 @@ TlsSpec _tlsFromSingbox(dynamic raw, String server) {
                 reality['short_id']?.toString() ?? '',
               ),
               keyShare: _realityKeyShare(reality['key_share']),
+              clientVersion: _realityClientVersion(reality['client_version']),
             ),
     ),
     null,
   );
 }
+
+String? _realityClientVersion(dynamic raw) =>
+    raw is String && raw.isNotEmpty ? raw : null;
 
 /// §457 — `tls.reality.key_share` в модель: пустое не пишем.
 ///

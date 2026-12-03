@@ -375,6 +375,50 @@
       "dart": null,
       "go": "contract/registry/tls.json body.fields.reality.fields.enabled.requires (set); исполнение — core/config/nodeflow/sanitize.go:sanitizer.deferImply; на сборке для тел вне санитайзера — core/config/node_build_gate.go:repairBodyForBuild, core/config/outbound_generator.go:generateRawNodeJSON (core/config/nodeflow/sanitize.go:Repairs)"
     },
+    "reality_client_version_invalid": {
+      "severity": "error",
+      "params": [
+        "path",
+        "value"
+      ],
+      "title_en": "Invalid REALITY client version",
+      "title_ru": "Некорректная версия клиента REALITY",
+      "text_en": "The node was skipped because {value} is invalid at {path}.",
+      "text_ru": "Узел пропущен из-за недопустимого значения {value} в поле {path}.",
+      "cause_en": "The core expects three decimal octets separated by dots.",
+      "cause_ru": "Ядро ожидает три десятичных числа от 0 до 255 через точку.",
+      "fix_en": [
+        "Use a version such as 0.0.1."
+      ],
+      "fix_ru": [
+        "Укажите версию в формате 0.0.1."
+      ],
+      "desc": "Некорректная версия REALITY останавливает загрузку узла.",
+      "dart": null,
+      "go": "REALITY body registry validation"
+    },
+    "reality_client_version_core_unsupported": {
+      "severity": "error",
+      "params": [
+        "path",
+        "reason"
+      ],
+      "title_en": "REALITY client version unavailable",
+      "title_ru": "Ядро не поддерживает версию клиента REALITY",
+      "text_en": "The node was skipped because the selected core cannot apply {path}.",
+      "text_ru": "Узел пропущен, потому что выбранное ядро не поддерживает {path}.",
+      "cause_en": "The node requires a core built with with_lx_reality_client_version.",
+      "cause_ru": "Для узла требуется ядро, собранное с with_lx_reality_client_version.",
+      "fix_en": [
+        "Select a core that supports the field."
+      ],
+      "fix_ru": [
+        "Выберите ядро с поддержкой этого поля."
+      ],
+      "desc": "Гейт сборочного тега исключает узел с явной несовместимой версией.",
+      "dart": null,
+      "go": "core/config/nodeflow/gate.go:NodeCoreRefusal"
+    },
     "xhttp_param_reset": {
       "severity": "warning",
       "params": [

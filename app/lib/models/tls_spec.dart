@@ -271,10 +271,14 @@ class RealitySpec {
   /// отпечаток. Значение судит реестр (`tls.reality.key_share`, §547).
   final String? keyShare;
 
+  /// Per-outbound REALITY client_version (`tls.reality.client_version`).
+  final String? clientVersion;
+
   const RealitySpec({
     required this.publicKey,
     required this.shortId,
     this.keyShare,
+    this.clientVersion,
   });
 
   Map<String, dynamic> toSingbox() => {
@@ -287,6 +291,8 @@ class RealitySpec {
         if (shortId.isNotEmpty) 'short_id': shortId,
         // §457 — порядок полей структуры ядра; omitempty: пусто = нет ключа.
         if (keyShare != null && keyShare!.isNotEmpty) 'key_share': keyShare,
+        if (clientVersion != null && clientVersion!.isNotEmpty)
+          'client_version': clientVersion,
       };
 
   @override
@@ -295,10 +301,11 @@ class RealitySpec {
       (other is RealitySpec &&
           publicKey == other.publicKey &&
           shortId == other.shortId &&
-          keyShare == other.keyShare);
+          keyShare == other.keyShare &&
+          clientVersion == other.clientVersion);
 
   @override
-  int get hashCode => Object.hash(publicKey, shortId, keyShare);
+  int get hashCode => Object.hash(publicKey, shortId, keyShare, clientVersion);
 }
 
 bool _listEq(List<String> a, List<String> b) {

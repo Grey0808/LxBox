@@ -149,7 +149,7 @@ bool coreSupportsDnsGroupHosts(String coreVersion) {
 /// `test/contract/node_core_gate_test.dart`: он падает, пока [kCoreBuildTagsPin]
 /// не совпадёт с `app/android/libbox.version`, но сам набор тегов не сверяет
 /// (биндингу его негде взять). Бамп ядра обязан перечитать список руками.
-const String kCoreBuildTagsPin = 'v1.14.7-lx.45';
+const String kCoreBuildTagsPin = 'v1.14.7-lx.45-rcv.1';
 
 const Set<String> kCoreBuildTags = {
   'with_gvisor',
@@ -168,6 +168,7 @@ const Set<String> kCoreBuildTags = {
   'with_openconnect',
   'with_trusttunnel',
   'with_lx_impair',
+  'with_lx_reality_client_version',
   'with_tailscale',
   'ts_omit_logtail',
   'ts_omit_ssh',
