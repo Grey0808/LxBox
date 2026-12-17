@@ -333,11 +333,20 @@
   "(optional)": {
     "value": "（可选）"
   },
+  "Base domain (eTLD+1)": {
+    "value": "可注册域名（eTLD+1）"
+  },
+  "Group subdomains of one site. Requires a sing-box-lx core with registrable_domain support.": {
+    "value": "将同一站点的子域名归为一组。需要支持 registrable_domain 的 sing-box-lx 内核。"
+  },
   "Hop chains in it move to the top level.": {
     "value": "其中的跳转链路将移到顶层。"
   },
   "1 server list": {
     "value": "1 个服务器列表"
+  },
+  "This core did not confirm support for registrable_domain. The selection was not changed.": {
+    "value": "当前内核未确认支持 registrable_domain。选择未更改。"
   },
   "routing (1 rule)": {
     "value": "路由（1 条规则）"

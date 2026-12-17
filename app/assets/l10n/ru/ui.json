@@ -492,11 +492,20 @@
   "(optional)": {
     "value": "(необязательно)"
   },
+  "Base domain (eTLD+1)": {
+    "value": "Базовый домен (eTLD+1)"
+  },
+  "Group subdomains of one site. Requires a sing-box-lx core with registrable_domain support.": {
+    "value": "Объединяет поддомены одного сайта. Нужно ядро sing-box-lx с поддержкой registrable_domain."
+  },
   "Hop chains in it move to the top level.": {
     "value": "Цепочки из неё переедут на верхний уровень."
   },
   "1 server list": {
     "value": "1 список серверов"
+  },
+  "This core did not confirm support for registrable_domain. The selection was not changed.": {
+    "value": "Ядро не подтвердило поддержку registrable_domain. Выбор не изменён."
   },
   "routing (1 rule)": {
     "value": "маршрутизация (1 правило)"

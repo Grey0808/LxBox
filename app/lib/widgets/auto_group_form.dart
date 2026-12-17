@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'sticky_hash_chip.dart';
+
 import '../models/auto_select.dart';
 import '../models/direction.dart';
 import '../models/node_link.dart';
@@ -674,19 +676,12 @@ class AutoGroupFormState extends State<AutoGroupForm> {
             for (final k in StickyHashKey.values)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: FilterChip(
-                  label: Text(_stickyLabel(k),
-                      style: const TextStyle(fontSize: 12)),
+                child: StickyHashChip(
+                  component: k,
                   selected: _sticky.contains(k),
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  onSelected: (sel) => _update(() {
-                    if (sel) {
-                      _sticky.add(k);
-                    } else {
-                      _sticky.remove(k);
-                    }
-                  }),
+                  onSelected: (enabled) => _update(
+                    () => setStickyComponent(_sticky, k, enabled),
+                  ),
                 ),
               ),
           ],
@@ -811,13 +806,4 @@ class AutoGroupFormState extends State<AutoGroupForm> {
         ],
       ];
 
-  // Названия ключей — как в §208-редакторе Направления: технические термины
-  // config'а, не переводим (l10n-exempt по тому же основанию).
-  String _stickyLabel(StickyHashKey k) => switch (k) {
-        StickyHashKey.process => 'process',
-        StickyHashKey.domain => 'domain',
-        StickyHashKey.sourceIp => 'source ip',
-        StickyHashKey.destIp => 'dest ip',
-        StickyHashKey.destPort => 'dest port',
-      };
 }

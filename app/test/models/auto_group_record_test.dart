@@ -92,6 +92,15 @@ void main() {
       expect(back.group.params.stickyHash, isEmpty);
     });
 
+    test('the site key survives saving and loading a group member', () {
+      const keys = [StickyHashKey.process, StickyHashKey.registrableDomain];
+      final record = _write(_spec(const RuleMembers(), params:
+          const AutoSelectParams(mode: UrltestMode.balancer, stickyHash: keys)));
+      final strategy = (record['group'] as Map)['strategy'] as Map;
+      expect(strategy['sticky_hash'], ['process', 'registrable_domain']);
+      expect(_read(record).group.params.stickyHash, keys);
+    });
+
     test('группа по правилу — group.members_rule без members', () {
       final g = _spec(const RuleMembers(include: '^DE', exclude: 'slow'));
       final record = _write(g);

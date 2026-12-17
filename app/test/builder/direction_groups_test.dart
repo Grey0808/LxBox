@@ -265,6 +265,21 @@ void main() {
       expect(auto.containsKey('tolerance'), isFalse);
     });
 
+    test('process and registrable_domain reach the core from stored JSON', () async {
+      final direction = Direction.fromJson(const Direction(
+        tag: 'vpn-1',
+        label: 'Site pool',
+        auto: DirectionAuto(
+          mode: UrltestMode.balancer,
+          stickyHash: [StickyHashKey.process, StickyHashKey.registrableDomain],
+        ),
+      ).toJson());
+      final outs = await build([direction]);
+      final bal = byTag(outs, 'vpn-1-auto')['balancer'] as Map;
+      expect(bal['sticky_hash'], ['process', 'registrable_domain']);
+      expect(kDefaultStickyHash, [StickyHashKey.process, StickyHashKey.domain]);
+    });
+
     test('round_robin + пустой stickyHash → sticky_hash ["none"] (липкость выкл)',
         () async {
       // Контракт ядра rc.15: пустой [] ядро схлопывает в nil (badjson re-marshal)

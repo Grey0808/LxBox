@@ -7,7 +7,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+import java.io.File
 import java.io.FileInputStream
+import java.io.OutputStream
+import java.security.DigestInputStream
+import java.security.MessageDigest
+import java.util.HexFormat
 import java.util.Properties
 
 val keystorePropertiesFile = rootProject.file("key.properties")
@@ -156,7 +161,30 @@ dependencies {
     // AAR не в git (~73MB, libs/ в .gitignore): его кладёт
     // scripts/fetch-libbox.sh (пин версии — app/android/libbox.version),
     // вызывается из build-local-apk.sh и CI (ci.yml → "Fetch sing-box-lx core").
-    implementation(files("libs/libbox.aar"))
+    // A one-build local override; never overwrite or relabel the pinned AAR.
+    val localAarPath = providers.environmentVariable("LXBOX_LIBBOX_AAR").orNull
+    val expectedDigest = providers.environmentVariable("LXBOX_LIBBOX_SHA256").orNull
+    val libboxAar = if (localAarPath == null && expectedDigest == null) {
+        file("libs/libbox.aar")
+    } else {
+        require(!localAarPath.isNullOrBlank() && File(localAarPath).isAbsolute) {
+            "LXBOX_LIBBOX_AAR must be an absolute path to the candidate AAR"
+        }
+        require(expectedDigest != null && expectedDigest.matches(Regex("[0-9a-fA-F]{64}"))) {
+            "Set LXBOX_LIBBOX_SHA256 to the trusted build's SHA-256"
+        }
+        val aar = file(localAarPath)
+        require(aar.isFile) { "Local libbox AAR does not exist: $aar" }
+        val digest = MessageDigest.getInstance("SHA-256")
+        DigestInputStream(aar.inputStream().buffered(), digest).use {
+            it.transferTo(OutputStream.nullOutputStream())
+        }
+        require(HexFormat.of().formatHex(digest.digest()).equals(expectedDigest, ignoreCase = true)) {
+            "Local libbox AAR SHA-256 mismatch; refusing to build"
+        }
+        aar
+    }
+    implementation(files(libboxAar))
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")

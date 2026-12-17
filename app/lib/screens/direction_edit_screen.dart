@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/sticky_hash_chip.dart';
+
 import '../models/direction.dart';
 import '../widgets/ui_helpers.dart';
 import 'home/filter_widgets.dart' show NegateToggle;
@@ -947,7 +949,7 @@ class _DirectionEditScreenState extends State<DirectionEditScreen> {
           style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
       const SizedBox(height: 4),
       // §208 — чипы в один ряд с горизонтальной прокруткой (не Wrap-перенос:
-      // юзер просил листать лево-право). 5 ключей не влезают в узкий экран.
+      // юзер просил листать лево-право). Все ключи не влезают в узкий экран.
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
@@ -955,19 +957,12 @@ class _DirectionEditScreenState extends State<DirectionEditScreen> {
             for (final k in StickyHashKey.values)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: FilterChip(
-                  label: Text(_stickyLabel(k),
-                      style: const TextStyle(fontSize: 12)),
+                child: StickyHashChip(
+                  component: k,
                   selected: _autoSticky.contains(k),
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  onSelected: (sel) => setState(() {
-                    if (sel) {
-                      _autoSticky.add(k);
-                    } else {
-                      _autoSticky.remove(k);
-                    }
-                  }),
+                  onSelected: (enabled) => setState(
+                    () => setStickyComponent(_autoSticky, k, enabled),
+                  ),
                 ),
               ),
           ],
@@ -982,22 +977,6 @@ class _DirectionEditScreenState extends State<DirectionEditScreen> {
                 "sessions stick to a server by the selected keys"),
       ),
     ];
-  }
-
-  /// Человекочитаемый лейбл sticky-ключа (wire — snake_case, в UI — пробелы).
-  static String _stickyLabel(StickyHashKey k) {
-    switch (k) {
-      case StickyHashKey.process:
-        return 'process';
-      case StickyHashKey.domain:
-        return 'domain';
-      case StickyHashKey.sourceIp:
-        return 'source ip';
-      case StickyHashKey.destIp:
-        return 'dest ip';
-      case StickyHashKey.destPort:
-        return 'dest port';
-    }
   }
 
   /// Значения полей автовыбора ровно такими, какими они уйдут в хранение:

@@ -165,6 +165,35 @@ implementation(files("libs/libbox.aar"))
 | `ci.yml` → job `android` → step `Fetch sing-box-lx core (libbox.aar)` | ✓ automatically |
 | By hand (fresh clone, `flutter build` without the script): `./scripts/fetch-libbox.sh`; version override: `./scripts/fetch-libbox.sh v1.14.0-lx.N` | ○ |
 
+**Testing a fork-specific core before release.** For the optional
+`registrable_domain` sticky key, use a libbox.aar built from the matching
+[sing-box-lx fork commit `2ada44e611ce`](https://github.com/Grey0808/sing-box-lx/commit/2ada44e611ce437009b8dc310128dee079978758)
+or a compatible successor, not a desktop core binary. The local override does
+not assume that a prebuilt AAR or release exists for a fork commit. With the
+core's Android toolchain (including its gomobile, SDK/NDK and OpenJDK 17),
+[`make lib_android`](https://github.com/Grey0808/sing-box-lx/blob/2ada44e611ce437009b8dc310128dee079978758/Makefile)
+in that checkout produces `libbox.aar`; use the regular AAR, not the legacy one.
+In a clean checkout, with Flutter at the version in `app/android/flutter.version`
+and an Android SDK installed, run:
+
+```bash
+cd app
+flutter pub get
+LXBOX_LIBBOX_AAR=/absolute/path/to/libbox.aar \
+LXBOX_LIBBOX_SHA256=REPLACE_WITH_64_HEX_DIGEST_FROM_TRUSTED_BUILD \
+LXBOX_ABI_FILTER=arm64-v8a flutter build apk --debug --target-platform android-arm64
+```
+
+The digest is checked by Gradle before packaging; get it from the trusted core
+build. This override only affects that command and does **not** overwrite the
+normal AAR, marker or release pin. For this test use the direct Flutter command
+shown above, not `build-local-apk.sh` (which fetches the published AAR first).
+The result is `build/app/outputs/flutter-apk/app-debug.apk` under `app/`. Test on
+an emulator or separate test device rather than replacing a production VPN.
+In a balancer, select **Base domain (eTLD+1)**. The editor asks the bundled core
+to validate a small local config without starting a tunnel. If the check fails,
+the old selection remains. The default `process + domain` is unchanged.
+
 The `checks` job does not need the AAR (`flutter analyze` / `test` are pure Dart).
 
 Rejected alternatives for delivering the core to CI:

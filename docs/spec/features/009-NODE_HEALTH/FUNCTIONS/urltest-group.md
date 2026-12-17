@@ -57,6 +57,12 @@ stream.
 - **`balancer` and `mode` — only with `round_robin`.** With `least_test`
   neither is in the config: the core rejects `balancer` outside
   `round_robin`, and flat `pool`/`pool_tolerance` as unknown fields.
+- **Base domain** is optional: `registrable_domain` uses the registrable
+  domain (Public Suffix List). For example `www.example.co.uk` and
+  `auth.example.co.uk` have the same domain component. Adding `process` also
+  separates apps when the core has process metadata. The editor switches
+  between full and base domain without changing other components; imported
+  settings round-trip unchanged. An older core cannot enable this option.
 - **Disabled stickiness is `["none"]`.** An empty component set goes into the
   config as a sentinel; the core would read an empty list as the default.
 - **`pool_tolerance` of an auto-select node** is capped at 15000 ms (the core

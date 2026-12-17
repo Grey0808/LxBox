@@ -13,6 +13,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../widgets/sticky_hash_chip.dart';
+
 import '../config/consts.dart';
 import '../controllers/subscription_controller.dart';
 import '../models/auto_select.dart';
@@ -778,20 +780,12 @@ class _LinkGroupEditScreenState extends State<LinkGroupEditScreen>
               for (final k in StickyHashKey.values)
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
-                  child: FilterChip(
-                    // l10n-exempt: ключ ядра (wire), как у Направления
-                    label: Text(k.wire.replaceAll('_', ' '),
-                        style: const TextStyle(fontSize: 12)),
+                  child: StickyHashChip(
+                    component: k,
                     selected: _sticky.contains(k),
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    onSelected: (sel) => setState(() {
-                      if (sel) {
-                        _sticky.add(k);
-                      } else {
-                        _sticky.remove(k);
-                      }
-                    }),
+                    onSelected: (enabled) => setState(
+                      () => setStickyComponent(_sticky, k, enabled),
+                    ),
                   ),
                 ),
             ],

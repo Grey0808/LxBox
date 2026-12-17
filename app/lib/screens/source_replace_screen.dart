@@ -8,6 +8,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../widgets/sticky_hash_chip.dart';
+
 import '../models/direction.dart';
 import '../models/server_list.dart';
 import '../models/source_replace.dart';
@@ -403,13 +405,13 @@ class _SourceReplaceScreenState extends State<SourceReplaceScreen> {
           spacing: 6,
           children: [
             for (final k in StickyHashKey.values)
-              FilterChip(
-                // l10n-exempt: core key names
-                label: Text(k.wire.replaceAll('_', ' '),
-                    style: const TextStyle(fontSize: 12)),
+              StickyHashChip(
+                component: k,
                 selected: _sticky.contains(k),
-                onSelected: (sel) => setState(
-                    () => sel ? _sticky.add(k) : _sticky.remove(k)),
+                compact: false,
+                onSelected: (enabled) => setState(
+                  () => setStickyComponent(_sticky, k, enabled),
+                ),
               ),
           ],
         ),

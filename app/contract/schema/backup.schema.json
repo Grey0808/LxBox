@@ -1483,6 +1483,7 @@
               "source_ip",
               "dest_ip",
               "dest_port",
+              "registrable_domain",
               "none"
             ]
           },

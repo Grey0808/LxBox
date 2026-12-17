@@ -183,6 +183,7 @@ const UrltestMode kNewAutoMode = UrltestMode.hold;
 enum StickyHashKey {
   process('process'),
   domain('domain'),
+  registrableDomain('registrable_domain'),
   sourceIp('source_ip'),
   destIp('dest_ip'),
   destPort('dest_port');

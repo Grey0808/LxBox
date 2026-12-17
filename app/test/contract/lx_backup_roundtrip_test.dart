@@ -416,6 +416,26 @@ void main() {
       expect((doc['dns'] as Map)['default_domain_resolver'], 'dns-google');
     });
 
+    test('base domain affinity survives backup export and restore', () async {
+      const keys = [StickyHashKey.process, StickyHashKey.registrableDomain];
+      final state = _source()..directions = const [
+        Direction(tag: 'vpn-1', label: 'Site pool',
+            auto: DirectionAuto(mode: UrltestMode.balancer, stickyHash: keys)),
+      ];
+      final out = await _export(state);
+      final doc = jsonDecode(out.json) as Map<String, dynamic>;
+      final direction = (doc['directions'] as List).single as Map;
+      expect((direction['auto'] as Map)['sticky_hash'],
+          ['process', 'registrable_domain']);
+      final schema = jsonDecode(File(_schemaPath).readAsStringSync())
+          as Map<String, dynamic>;
+      expect(validateJsonSchema(doc, schema), isEmpty);
+      final restored = _State();
+      final file = _import(restored, out.json);
+      expect(file.warnings, isEmpty);
+      expect(restored.directions.single.auto!.stickyHash, keys);
+    });
+
     test('круг: экспорт → импорт в пустое состояние = исходное состояние', () async {
       final source = _source();
       final out = await _export(source);
