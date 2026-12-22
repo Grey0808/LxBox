@@ -1956,6 +1956,17 @@ The `contract/registry/warnings.json` dictionary is shared with LxBox: both apps
 - [`ssh`](protocols/ssh.md)
   - [`user`](protocols/ssh.md#body-user) — the field is absent → filled in with `root`
 
+<a id="masque_client_core_unsupported"></a>
+### masque_client_core_unsupported
+
+**severity:** `warning` · **params:** `reason`
+
+**Title (en):** MASQUE client is unavailable in this core
+
+**Title (ru):** MASQUE-клиент недоступен в этом ядре
+
+The MASQUE client endpoint was excluded: `{reason}`.
+
 <a id="tailscale_core_unsupported"></a>
 ### tailscale_core_unsupported
 
