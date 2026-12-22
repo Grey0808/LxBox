@@ -40,15 +40,31 @@ class LxBoxVpnWidgetProvider : AppWidgetProvider() {
 
         private fun buildViews(ctx: Context, override: VpnStatus?): RemoteViews {
             val effective = override ?: TunnelState.status
-            val (bgRes, statusText) = when (effective) {
+            val (bgRes, iconRes, statusText) = when (effective) {
                 VpnStatus.Started ->
-                    R.drawable.lxbox_widget_bg_on to L10n.str(ctx, R.string.status_connected)
+                    Triple(
+                        R.drawable.lxbox_widget_bg_on,
+                        R.drawable.ic_lxbox_widget_stop,
+                        L10n.str(ctx, R.string.status_connected),
+                    )
                 VpnStatus.Starting ->
-                    R.drawable.lxbox_widget_bg_on to L10n.str(ctx, R.string.tile_status_connecting)
+                    Triple(
+                        R.drawable.lxbox_widget_bg_on,
+                        R.drawable.ic_lxbox_widget_stop,
+                        L10n.str(ctx, R.string.tile_status_connecting),
+                    )
                 VpnStatus.Stopping ->
-                    R.drawable.lxbox_widget_bg_off to L10n.str(ctx, R.string.tile_status_stopping)
+                    Triple(
+                        R.drawable.lxbox_widget_bg_off,
+                        R.drawable.ic_lxbox_widget_play,
+                        L10n.str(ctx, R.string.tile_status_stopping),
+                    )
                 VpnStatus.Stopped ->
-                    R.drawable.lxbox_widget_bg_off to L10n.str(ctx, R.string.tile_status_disconnected)
+                    Triple(
+                        R.drawable.lxbox_widget_bg_off,
+                        R.drawable.ic_lxbox_widget_play,
+                        L10n.str(ctx, R.string.tile_status_disconnected),
+                    )
             }
             val toggleIntent = Intent(ctx, LxBoxVpnWidgetProvider::class.java).apply {
                 action = ACTION_TOGGLE_VPN
@@ -61,8 +77,8 @@ class LxBoxVpnWidgetProvider : AppWidgetProvider() {
             )
             return RemoteViews(ctx.packageName, R.layout.lxbox_vpn_widget).apply {
                 setInt(R.id.widget_root, "setBackgroundResource", bgRes)
-                setTextViewText(R.id.widget_title, L10n.str(ctx, R.string.app_name))
-                setTextViewText(R.id.widget_status, statusText)
+                setImageViewResource(R.id.widget_icon, iconRes)
+                setContentDescription(R.id.widget_root, statusText)
                 setOnClickPendingIntent(R.id.widget_root, pendingIntent)
             }
         }
