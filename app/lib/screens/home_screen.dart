@@ -390,25 +390,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Ti
     });
   }
 
-  /// §390 — единственная точка показа update-снека: кеш `last_known_version`
-  /// на старте. `UpdateChecker.latest` при этом продолжает жить для About-блока
-  /// и §047-эмиттера, но слушателя-показывателя у него больше нет.
-  bool _updateSnackbarShown = false;
-  Future<void> _hydrateAndMaybeNotify() async {
-    await UpdateChecker.I.hydrate(localVersion: VersionInfo.I.version);
-    final info = UpdateChecker.I.latest.value;
-    if (info == null) return;
-    if (_updateSnackbarShown) return;
-    if (!mounted) return;
-    // Флаг `_updateSnackbarShown` выставляется через `onShown` callback ровно
-    // когда SnackBar реально показывается.
-    await maybeShowUpdateSnackbar(
-      context,
-      info,
-      onShown: () => _updateSnackbarShown = true,
-    );
-  }
-
   /// §274 — сборка конфига нашла Направления с фильтром-без-совпадений (Направление
   /// схлопнулся в block): исчезающая всплывашка снизу. Дедуп по stamp —
   /// один показ на сборку.
