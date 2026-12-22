@@ -662,6 +662,8 @@ class BoxService(
             BoxVpnService.setCurrentStatus(VpnStatus.Stopped)
             runCatching { LxBoxTileService.refreshTile(service.applicationContext) }
                 .onFailure { Log.w(TAG, "refreshTile in onDestroy failed: ${it.message}") }
+            runCatching { LxBoxVpnWidgetProvider.refreshAll(service.applicationContext) }
+                .onFailure { Log.w(TAG, "refreshAll widget in onDestroy failed: ${it.message}") }
         }
     }
 
@@ -1422,6 +1424,8 @@ class BoxService(
         )
         runCatching { LxBoxTileService.refreshTile(service.applicationContext) }
             .onFailure { Log.w(TAG, "refreshTile failed: ${it.message}") }
+        runCatching { LxBoxVpnWidgetProvider.refreshAll(service.applicationContext) }
+            .onFailure { Log.w(TAG, "refreshAll widget failed: ${it.message}") }
         runCatching { QuickShortcuts.refresh(service.applicationContext) }
             .onFailure { Log.w(TAG, "QuickShortcuts.refresh failed: ${it.message}") }
     }

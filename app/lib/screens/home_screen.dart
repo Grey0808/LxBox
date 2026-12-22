@@ -381,12 +381,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Ti
         if (mounted) unawaited(_openRulesLinkRequest()); // задача 819
       }));
     });
-    // Update check (§036 + §390): снек показываем ТОЛЬКО из кеша, на старте.
-    // Сетевой fetch (через 5 сек, throttled 24h) снек НЕ поднимает — его
-    // результат ложится в `last_known_version` и всплывёт на следующем
-    // запуске, где его подхватит hydrate(). Так уведомление никогда не
-    // выскакивает поверх работающего приложения.
-    unawaited(_hydrateAndMaybeNotify());
+    // Update check (§036 + §390): disabled startup update snackbar.
     _updateCheckTimer = Timer(const Duration(seconds: 5), () {
       if (!mounted) return;
       unawaited(
@@ -903,51 +898,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Ti
     );
   }
 
-  // §105/§356 — состояние показа nudges-ленты (за процесс).
   AppLifecycleState _lifecycle = AppLifecycleState.resumed;
-  NudgeFeed? _nudgeFeed;
-  bool _nudgeFetched = false;
-  bool _nudgeShown = false;
-  bool _nudgeInFlight = false;
 
-  /// §105/§356 — показ очередного сообщения ленты «поддержи автора» при
-  /// открытии HOME, когда пользователь реально пользуется: app на переднем
-  /// плане, туннель активен, текущая сессия (`now − connectedSince`) ≥
-  /// `min_session_minutes` И наработка от baseline ≥ `min_active_hours`
-  /// (выбор — `NudgeService.nextToShow`). Вызывается из app-resume
-  /// и из `_onControllerChange` (тикает ~раз/сек при connected) — гейт ловит
-  /// момент, когда сессия дорастает до порога, пока экран открыт.
-  /// Терминальный (`_nudgeShown`) — один показ за процесс; fetch — однократ.
-  /// §422 — сеть за лентой только при `auto_check_updates`; иначе
-  /// [NudgeService.fetchOrCached] отдаёт кэш или bundled-копию
-  /// без единого запроса (гейт внутри сервиса, здесь ничего не ветвится).
-  Future<void> _maybeShowNudge() async {
-    if (_nudgeShown || _nudgeInFlight || !mounted) return;
-    if (_lifecycle != AppLifecycleState.resumed) return;
-    final since = _controller.state.connectedSince;
-    if (since == null) return; // туннель не активен — гейт «пользуется сейчас»
-    _nudgeInFlight = true;
-    try {
-      // §593 — одна загрузка за процесс. После §422 при неудаче сети
-      // fetchOrCached отдаёт кэш или копию из сборки, так что повторять
-      // нечего; флаг не даёт звать загрузку каждую секунду при пустом
-      // ответе (битый ассет).
-      if (!_nudgeFetched) {
-        _nudgeFetched = true;
-        _nudgeFeed = await NudgeService.I.fetchOrCached();
-      }
-      final feed = _nudgeFeed;
-      if (feed == null || !mounted) return;
-      final session = DateTime.now().difference(since).inSeconds;
-      final m = await NudgeService.I
-          .nextToShow(feed, currentSessionSeconds: session);
-      if (m == null || _nudgeShown || !mounted) return;
-      _nudgeShown = true;
-      await _pushNudge(feed, m);
-    } finally {
-      _nudgeInFlight = false;
-    }
-  }
+  // §105/§356 — automatic nudge popups disabled in custom build (keep _pushNudge for Debug API).
+  Future<void> _maybeShowNudge() async {}
 
   /// §357 — полноэкранный показ сообщения ленты (вместо AlertDialog).
   Future<void> _pushNudge(

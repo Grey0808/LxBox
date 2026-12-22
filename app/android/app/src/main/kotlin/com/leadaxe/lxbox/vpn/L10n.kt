@@ -97,9 +97,11 @@ object L10n {
         // 3. Shortcuts: updateShortcuts — оба ярлыка + pinned-копии.
         runCatching { QuickShortcuts.relabel(base) }
             .onFailure { Log.w(TAG, "shortcuts relabel failed: ${it.message}") }
-        // 4. QS-тайл.
+        // 4. QS-тайл и виджет.
         runCatching { LxBoxTileService.refreshTile(base) }
             .onFailure { Log.w(TAG, "tile refresh failed: ${it.message}") }
+        runCatching { LxBoxVpnWidgetProvider.refreshAll(base) }
+            .onFailure { Log.w(TAG, "widget refresh failed: ${it.message}") }
         // 5. Локаль ядра.
         applyLibboxLocale(base)
     }

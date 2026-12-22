@@ -175,6 +175,20 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".vpn.LxBoxVpnWidgetProvider"
+            android:process=":bg"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.leadaxe.lxbox.action.WIDGET_TOGGLE_VPN" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lxbox_vpn_widget_info" />
+        </receiver>
+
         <!-- §279 Phase 6 — смена системной локали: при app_language=system
              перештамповать нативные поверхности (канал / шторка / shortcuts /
              тайл / локаль ядра), даже когда Flutter-движок мёртв.

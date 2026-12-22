@@ -126,4 +126,5 @@
     <!-- §750 мост шлюза ассистента: окно L×Box не открылось -->
     <string name="assistant_channel_name">Запросы ассистента</string>
     <string name="assistant_open_app_title">Откройте L×Box, чтобы ассистент продолжил</string>
+    <string name="widget_vpn_toggle_description">Переключение VPN-подключения L×Box</string>
 </resources>
