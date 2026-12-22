@@ -3281,6 +3281,26 @@
       ],
       "desc": "rewrite с detour (ALGORITHM П5 ядра): merge-patch цепочки не может задавать detour перехваченного узла — ошибка загрузки. SPEC 165 ядра, SPEC 189 лаунчера, контракт 1.1.184; решение владельца 26.11.2026: клиент не допускает колец и конфликтов цепочек — снимает цепочку на сборке с кодом и показывает причину в редакторе цепочки до сохранения (ядро своих понятных сообщений не даёт). Только для ядра, которое переписывает цепочку (не ниже min_core блока lx.detour) или неизвестной версии. Сверено с ядром d9fc75468.",
       "go": "ChainDetourProblem → GraphWarning → отчёт emit_degraded: core/config/chain_validate.go:ChainDetourProblems (сборка — core/build/outbound_graph_chain_detour.go:applyChainDetourRules, редактор — core/config/chain_validate.go:ChainEditProblems)"
+    },
+    "masque_client_core_unsupported": {
+      "severity": "warning",
+      "params": [
+        "reason"
+      ],
+      "title_en": "MASQUE client is unavailable in this core",
+      "title_ru": "MASQUE-клиент недоступен в этом ядре",
+      "text_en": "The MASQUE client endpoint was excluded: {reason}.",
+      "text_ru": "Endpoint MASQUE исключён: {reason}.",
+      "cause_en": "The generic MASQUE client endpoint requires sing-box 1.15.",
+      "cause_ru": "Generic MASQUE endpoint требует sing-box 1.15.",
+      "fix_en": [
+        "Use a compatible 1.15 core."
+      ],
+      "fix_ru": [
+        "Используйте совместимое ядро 1.15."
+      ],
+      "desc": "Generic MASQUE client requires the endpoint introduced in sing-box 1.15.",
+      "go": "core/config/nodeflow/gate.go:NodeCoreRefusal"
     }
   }
 }
